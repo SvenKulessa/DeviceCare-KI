@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -141,13 +142,20 @@ class AppDetailsRethinkRulesUiTest {
 
     // Copy active rules summary
     rule.onNodeWithTag(sheetList).performScrollToNode(hasTestTag("copy_rethink_rules_button_$pkg"))
-    rule.onNodeWithTag("copy_rethink_rules_button_$pkg").performClick()
+    // The LazyColumn item is taller than the viewport. Scroll the actual descendant
+    // into view, not just its containing item, before dispatching a real click.
+    rule.onNodeWithTag("copy_rethink_rules_button_$pkg")
+      .performScrollTo()
+      .assertIsDisplayed()
+      .performClick()
     rule.waitForIdle()
-    assertTrue(snackbars.any { it.contains("Cam Stream") && it.contains("kopiert") })
+    rule.runOnIdle {
+      assertTrue(snackbars.any { it.contains("Cam Stream") && it.contains("kopiert") })
+    }
 
     // Reset overrides -> restores 4/5 aktiv
     rule.onNodeWithTag(sheetList).performScrollToNode(hasTestTag("app_rethink_reset_$pkg"))
-    rule.onNodeWithTag("app_rethink_reset_$pkg").performClick()
+    rule.onNodeWithTag("app_rethink_reset_$pkg").performScrollTo().assertIsDisplayed().performClick()
     rule.waitForIdle()
     rule.onNodeWithText("4/5 aktiv").assertExists()
   }
