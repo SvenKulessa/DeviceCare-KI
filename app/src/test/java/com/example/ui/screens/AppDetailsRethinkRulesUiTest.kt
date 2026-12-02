@@ -149,6 +149,8 @@ class AppDetailsRethinkRulesUiTest {
     rule.onNodeWithTag(sheetList).performScrollToNode(hasTestTag("app_rethink_reset_$pkg"))
     rule.onNodeWithTag("app_rethink_reset_$pkg").performClick()
     rule.waitForIdle()
+    rule.onNodeWithTag(sheetList).performScrollToNode(hasTestTag("app_rethink_rules_section_$pkg"))
+    rule.waitForIdle()
     rule.onNodeWithText("4/5 aktiv").assertExists()
   }
 }

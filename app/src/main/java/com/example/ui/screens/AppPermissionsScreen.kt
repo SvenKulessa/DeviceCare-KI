@@ -142,7 +142,7 @@ import com.example.features.permissions.InstalledAppsScanResult
 import com.example.features.permissions.PrivacyConcernLevel
 import com.example.features.permissions.SensitivityCategory
 import com.example.ui.DeviceCareUiState
-import com.example.ui.components.AppSecurityPostureDetailSection
+import com.example.ui.components.appSecurityPostureDetailItems
 import com.example.ui.components.AppTamperAndFirewallCardSection
 import com.example.ui.components.FirewallSecurityRethinkBanner
 import com.example.ui.components.MetricRingCard
@@ -2135,17 +2135,15 @@ private fun AppPermissionDetailSheet(
     }
 
     app.securityPosture?.let { posture ->
-      item {
-        AppSecurityPostureDetailSection(
-          app = app,
-          posture = posture,
-          onOpenRethinkGuide = onOpenRethinkGuide,
-          ruleOverrides = ruleOverrides,
-          onToggleRethinkRule = onToggleRethinkRule,
-          onResetRethinkRules = onResetRethinkRules,
-          onCopyRethinkRules = onCopyRethinkRules,
-        )
-      }
+      appSecurityPostureDetailItems(
+        app = app,
+        posture = posture,
+        onOpenRethinkGuide = onOpenRethinkGuide,
+        ruleOverrides = ruleOverrides,
+        onToggleRethinkRule = onToggleRethinkRule,
+        onResetRethinkRules = onResetRethinkRules,
+        onCopyRethinkRules = onCopyRethinkRules,
+      )
     }
 
     if (app.privacyConcernReasons.isNotEmpty()) {

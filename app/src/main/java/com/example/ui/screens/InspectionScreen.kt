@@ -113,6 +113,7 @@ fun InspectionScreen(
   onSelectUniverseCategory: (UniverseDiagnosticCategory) -> Unit = {},
   onPlanetTap: () -> Unit = {},
   onTriggerUniverseAction: (UniverseDiagnosticCategory) -> Unit = {},
+  onRunAppScan: (() -> Unit)? = null,
 ) {
   val context = LocalContext.current
   val compact = uiState.preferences.compactDensity
@@ -191,6 +192,7 @@ fun InspectionScreen(
             onOpenAiAdvisor = onOpenAiAdvisor,
             onOpenCloudSync = onOpenCloudSync,
             onOpenRethinkGuide = onOpenRethinkGuide,
+            onRunAppScan = onRunAppScan,
           )
         }
       }
@@ -429,7 +431,7 @@ private fun InspectionHeader(
         modifier = Modifier.semantics { heading() },
       )
       Text(
-        text = "Akku, Speicher & App-Berechtigungen · Datenschutz zuerst",
+        text = "Akku, Speicher, RAM & Firewall-Alarme · Datenschutz zuerst",
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )

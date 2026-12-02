@@ -369,6 +369,11 @@ fun DeviceCareApp(
                       pulsePlanet(UniverseDiagnosticCategory.entries[nextIdx])
                     },
                     onTriggerUniverseAction = ::launchUniverseCategoryAction,
+                    onRunAppScan = {
+                      performHaptic()
+                      pulsePlanet(UniverseDiagnosticCategory.APPS_SECURITY)
+                      viewModel.startInstalledAppsScan()
+                    },
                   )
                 }
 
