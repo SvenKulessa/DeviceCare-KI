@@ -79,13 +79,17 @@ import com.example.devicecare.InspectionResult
 import com.example.devicecare.ObservationDisplayRow
 import com.example.devicecare.OwnAppInstallIdentity
 import com.example.devicecare.SettingsLaunchResult
+import com.example.devicecare.StorageCacheItem
 import com.example.devicecare.openDeviceSettings
 import com.example.devicecare.ownAppSettings
 import com.example.devicecare.readOwnAppInstallIdentity
+import com.example.features.battery.BatteryTrendRecorder
 import com.example.ui.DeviceCareUiState
+import com.example.ui.components.BatteryHealthTrendChartCard
 import com.example.ui.components.InteractiveDiagnosticMatrixCard
 import com.example.ui.components.InteractiveUniverseOrbitCard
 import com.example.ui.components.MetricRingCard
+import com.example.ui.components.StorageCacheAnalysisCard
 import com.example.ui.components.SystemHealthDashboardHub
 import com.example.ui.components.UniverseDiagnosticCategory
 import com.example.ui.theme.MonoTokenTextStyle
@@ -114,6 +118,9 @@ fun InspectionScreen(
   onPlanetTap: () -> Unit = {},
   onTriggerUniverseAction: (UniverseDiagnosticCategory) -> Unit = {},
   onRunAppScan: (() -> Unit)? = null,
+  onRefreshBatteryTrend: (() -> Unit)? = null,
+  onScanStorageCaches: () -> Unit = {},
+  onClearStorageCacheItem: (StorageCacheItem) -> Unit = {},
 ) {
   val context = LocalContext.current
   val compact = uiState.preferences.compactDensity
@@ -193,6 +200,40 @@ fun InspectionScreen(
             onOpenCloudSync = onOpenCloudSync,
             onOpenRethinkGuide = onOpenRethinkGuide,
             onRunAppScan = onRunAppScan,
+          )
+        }
+      }
+
+      item {
+        val last24hBatteryHistory =
+          remember(uiState.batteryTrendHistory) {
+            BatteryTrendRecorder.filterLast24Hours(uiState.batteryTrendHistory)
+          }
+        Box(modifier = Modifier.fillMaxWidth().widthIn(max = 860.dp)) {
+          BatteryHealthTrendChartCard(
+            history = last24hBatteryHistory,
+            title = "Akku-Verlauf (letzte 24 Stunden)",
+            subtitle = "Interaktive Trendgrafik aus lokalen Sensor-Messungen",
+            onRefreshBattery = onRefreshBatteryTrend,
+            isRefreshingBattery = uiState.batteryMonitorLoading,
+          )
+        }
+      }
+
+      item {
+        Box(modifier = Modifier.fillMaxWidth().widthIn(max = 860.dp)) {
+          StorageCacheAnalysisCard(
+            analysisResult = uiState.storageAnalysisResult,
+            isScanning = uiState.storageAnalysisScanning,
+            clearingItemId = uiState.clearingStorageItemId,
+            onStartStorageScan = onScanStorageCaches,
+            onClearCacheItem = onClearStorageCacheItem,
+            onOpenSystemStorageSettings = {
+              launchSettings(
+                Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS),
+                "Öffne in den Einstellungen Speicher.",
+              )
+            },
           )
         }
       }
